@@ -1,0 +1,82 @@
+---
+import { SITE } from '@/config/site';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { breadcrumbs = [{ label: 'Home', href: '/' }] } = Astro.props;
+---
+
+<header
+  class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-main)]/90 px-4 backdrop-blur-md sm:px-8"
+>
+  <div class="flex min-w-0 items-center gap-3">
+    <!-- Mobile Sidebar Trigger -->
+    <button
+      id="sidebar-trigger"
+      type="button"
+      aria-label="Open navigation menu"
+      class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-heading)] lg:hidden"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+        <line x1="4" x2="20" y1="6" y2="6" />
+        <line x1="4" x2="20" y1="12" y2="12" />
+        <line x1="4" x2="20" y1="18" y2="18" />
+      </svg>
+    </button>
+
+    <!-- Mobile Site Title -->
+    <a
+      href="/"
+      class="truncate text-base font-bold text-[var(--text-heading)] lg:hidden"
+    >
+      {SITE.title}
+    </a>
+
+    <!-- Desktop Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="hidden min-w-0 items-center gap-1.5 text-sm text-[var(--text-muted)] lg:flex">
+      {breadcrumbs.map((crumb, idx) => (
+        <span class="flex min-w-0 items-center gap-1.5">
+          {idx > 0 && <span class="text-[var(--text-faint)]">›</span>}
+          {crumb.href && idx < breadcrumbs.length - 1 ? (
+            <a
+              href={crumb.href}
+              class="shrink-0 transition-colors hover:text-[var(--accent)]"
+            >
+              {crumb.label}
+            </a>
+          ) : (
+            <span class="truncate text-[var(--text-main)] font-medium">
+              {crumb.label}
+            </span>
+          )}
+        </span>
+      ))}
+    </nav>
+  </div>
+
+  <!-- Search Trigger -->
+  <button
+    id="search-trigger"
+    type="button"
+    aria-label="Search posts"
+    class="flex cursor-pointer items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-heading)] sm:w-56 sm:justify-between"
+  >
+    <span class="flex items-center gap-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span class="hidden sm:inline">Search...</span>
+    </span>
+    <kbd class="hidden rounded border border-[var(--border)] bg-[var(--bg-main)] px-1.5 py-0.5 text-[0.68rem] font-medium text-[var(--text-faint)] sm:inline-block">
+      ⌘K
+    </kbd>
+  </button>
+</header>

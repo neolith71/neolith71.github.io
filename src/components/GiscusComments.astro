@@ -1,0 +1,89 @@
+---
+import { SITE } from '@/config/site';
+
+interface Props {
+  enabled?: boolean;
+}
+
+const { enabled = true } = Astro.props;
+const giscus = SITE.giscus;
+const isConfigured = Boolean(
+  enabled && giscus.enabled && giscus.repo && giscus.repoId && giscus.categoryId,
+);
+const showDevHint = Boolean(enabled && import.meta.env.DEV && !isConfigured);
+---
+
+{isConfigured && (
+  <section id="comments" class="mt-12 border-t border-[var(--border)] pt-8" aria-label="Comments">
+    <h2 class="mb-4 text-lg font-bold text-[var(--text-heading)]">Comments</h2>
+    <div
+      id="giscus-container"
+      data-repo={giscus.repo}
+      data-repo-id={giscus.repoId}
+      data-category={giscus.category}
+      data-category-id={giscus.categoryId}
+      data-mapping={giscus.mapping}
+      data-strict={giscus.strict}
+      data-reactions-enabled={giscus.reactionsEnabled}
+      data-emit-metadata={giscus.emitMetadata}
+      data-input-position={giscus.inputPosition}
+      data-lang={giscus.lang}
+    ></div>
+  </section>
+)}
+
+{showDevHint && (
+  <section class="mt-12 border-t border-[var(--border)] pt-8">
+    <details class="rounded-lg border border-dashed border-[var(--border)] bg-[var(--bg-subtle)]/50 px-4 py-3 text-xs text-[var(--text-muted)]">
+      <summary class="cursor-pointer font-semibold text-[var(--text-main)]">
+        Comments (Giscus) — Ready to activate
+      </summary>
+      <p class="mt-2 leading-relaxed">
+        Giscus comments are wired up and will automatically appear here (and sync with Light/Dark mode) once you enable GitHub Discussions on your repo and fill in
+        <code class="rounded bg-[var(--bg-card)] px-1 py-0.5">SITE.giscus</code> inside
+        <code class="rounded bg-[var(--bg-card)] px-1 py-0.5">src/config/site.ts</code>. This notice is only shown in local dev mode.
+      </p>
+    </details>
+  </section>
+)}
+
+<script>
+  function getGiscusTheme(): string {
+    return document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light';
+  }
+
+  function mountGiscus() {
+    const container = document.getElementById('giscus-container');
+    if (!container || container.childElementCount > 0) return;
+
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.setAttribute('data-repo', container.dataset.repo || '');
+    script.setAttribute('data-repo-id', container.dataset.repoId || '');
+    script.setAttribute('data-category', container.dataset.category || '');
+    script.setAttribute('data-category-id', container.dataset.categoryId || '');
+    script.setAttribute('data-mapping', container.dataset.mapping || 'pathname');
+    script.setAttribute('data-strict', container.dataset.strict || '0');
+    script.setAttribute('data-reactions-enabled', container.dataset.reactionsEnabled || '1');
+    script.setAttribute('data-emit-metadata', container.dataset.emitMetadata || '0');
+    script.setAttribute('data-input-position', container.dataset.inputPosition || 'bottom');
+    script.setAttribute('data-theme', getGiscusTheme());
+    script.setAttribute('data-lang', container.dataset.lang || 'en');
+    script.setAttribute('data-loading', 'lazy');
+    container.appendChild(script);
+  }
+
+  function syncGiscusTheme() {
+    const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+    if (!iframe?.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: getGiscusTheme() } } },
+      'https://giscus.app',
+    );
+  }
+
+  mountGiscus();
+  window.addEventListener('theme-change', syncGiscusTheme);
+</script>

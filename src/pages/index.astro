@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getPublishedPosts, sortPostsForHome } from '@/utils/posts';
+import { SITE } from '@/config/site';
+
+const allPosts = sortPostsForHome(await getPublishedPosts());
+const totalPages = Math.max(1, Math.ceil(allPosts.length / SITE.postsPerPage));
+const pagePosts = allPosts.slice(0, SITE.postsPerPage);
+---
+
+<BaseLayout breadcrumbs={[{ label: 'Home' }]}>
+  <section aria-label="Post feed" class="space-y-4">
+    {pagePosts.length === 0 ? (
+      <div class="rounded-xl border border-dashed border-[var(--border)] p-10 text-center text-sm text-[var(--text-muted)]">
+        No posts published yet. Run <code class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5">npm run new</code> to create your first post!
+      </div>
+    ) : (
+      pagePosts.map((post) => <PostCard post={post} />)
+    )}
+  </section>
+
+  {totalPages > 1 && (
+    <nav aria-label="Pagination" class="mt-10 flex items-center justify-center gap-2 text-sm">
+      <span class="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[var(--text-faint)]">
+        Prev
+      </span>
+      {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+        <a
+          href={pageNum === 1 ? '/' : `/page/${pageNum}/`}
+          aria-current={pageNum === 1 ? 'page' : undefined}
+          class:list={[
+            'rounded-lg border px-3 py-1.5 font-medium transition-colors',
+            pageNum === 1
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+          ]}
+        >
+          {pageNum}
+        </a>
+      ))}
+      <a
+        href="/page/2/"
+        class="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        Next
+      </a>
+    </nav>
+  )}
+</BaseLayout>

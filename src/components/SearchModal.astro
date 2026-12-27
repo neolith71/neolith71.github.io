@@ -1,0 +1,290 @@
+---
+---
+
+<div
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-modal-label"
+  class="fixed inset-0 z-[60] hidden items-start justify-center bg-black/55 px-4 pt-[12vh] backdrop-blur-[2px]"
+>
+  <div
+    class="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] shadow-2xl"
+  >
+    <!-- Input Row -->
+    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-[var(--text-muted)]">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <label id="search-modal-label" for="search-input" class="sr-only">Search posts and notes</label>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Search writing, notes, tags, or content..."
+        class="w-full bg-transparent text-sm text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
+      />
+      <kbd class="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[0.7rem] text-[var(--text-muted)]">
+        ESC
+      </kbd>
+    </div>
+
+    <!-- Results Container -->
+    <div id="search-results" class="max-h-[58vh] overflow-y-auto p-2">
+      <p class="px-3 py-6 text-center text-sm text-[var(--text-muted)]">
+        Type to search across titles, categories, tags, and post content.
+      </p>
+    </div>
+
+    <!-- Footer Hints -->
+    <div class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 px-4 py-2 text-[0.72rem] text-[var(--text-muted)]">
+      <span class="flex items-center gap-3">
+        <span><kbd class="rounded border border-[var(--border)] bg-[var(--bg-card)] px-1">↑↓</kbd> navigate</span>
+        <span><kbd class="rounded border border-[var(--border)] bg-[var(--bg-card)] px-1">↵</kbd> open</span>
+      </span>
+      <span id="search-count"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface SearchItem {
+    title: string;
+    description: string;
+    url: string;
+    date: string;
+    categories: string[];
+    tags: string[];
+    content: string;
+  }
+
+  const modal = document.getElementById('search-modal');
+  const trigger = document.getElementById('search-trigger');
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('search-results');
+  const countEl = document.getElementById('search-count');
+
+  let indexCache: SearchItem[] | null = null;
+  let activeIdx = -1;
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function highlightMatch(text: string, query: string): string {
+    const safe = escapeHtml(text);
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length > 0)
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (terms.length === 0) return safe;
+    const regex = new RegExp(`(${terms.join('|')})`, 'gi');
+    return safe.replace(
+      regex,
+      '<mark class="rounded bg-[var(--accent-soft)] px-0.5 text-[var(--accent)] font-semibold">$1</mark>',
+    );
+  }
+
+  function buildSnippet(content: string, description: string, query: string): string {
+    const lower = content.toLowerCase();
+    const firstTerm = query.trim().toLowerCase().split(/\s+/)[0] || '';
+    const pos = firstTerm ? lower.indexOf(firstTerm) : -1;
+    if (pos === -1) return description;
+    const start = Math.max(0, pos - 55);
+    const end = Math.min(content.length, pos + 115);
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < content.length ? '…' : '';
+    return `${prefix}${content.slice(start, end)}${suffix}`;
+  }
+
+  async function ensureIndex(): Promise<SearchItem[]> {
+    if (indexCache) return indexCache;
+    try {
+      const res = await fetch('/search.json');
+      indexCache = (await res.json()) as SearchItem[];
+    } catch {
+      indexCache = [];
+    }
+    return indexCache;
+  }
+
+  function updateSelection() {
+    if (!resultsEl) return;
+    const items = Array.from(resultsEl.querySelectorAll<HTMLAnchorElement>('[data-search-item]'));
+    items.forEach((el, idx) => {
+      const selected = idx === activeIdx;
+      el.classList.toggle('bg-[var(--accent-soft)]', selected);
+      if (selected) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  async function renderResults(query: string) {
+    if (!resultsEl || !countEl) return;
+    const items = await ensureIndex();
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+      activeIdx = -1;
+      countEl.textContent = `${items.length} posts indexed`;
+      resultsEl.innerHTML =
+        items.length === 0
+          ? '<p class="px-3 py-6 text-center text-sm text-[var(--text-muted)]">No posts found.</p>'
+          : items
+              .slice(0, 5)
+              .map(
+                (item) => `
+              <a href="${item.url}" data-search-item class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--bg-subtle)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-sm text-[var(--text-heading)]">${escapeHtml(item.title)}</span>
+                  <span class="shrink-0 text-xs text-[var(--text-faint)]">${escapeHtml(item.date)}</span>
+                </div>
+                <p class="mt-0.5 line-clamp-1 text-xs text-[var(--text-muted)]">${escapeHtml(item.description)}</p>
+              </a>`,
+              )
+              .join('');
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matches = items
+      .map((item) => {
+        const titleL = item.title.toLowerCase();
+        const descL = item.description.toLowerCase();
+        const taxL = [...item.categories, ...item.tags].join(' ').toLowerCase();
+        const contentL = item.content.toLowerCase();
+
+        let score = 0;
+        for (const term of terms) {
+          let matched = false;
+          if (titleL.includes(term)) {
+            score += 10;
+            matched = true;
+          }
+          if (taxL.includes(term)) {
+            score += 6;
+            matched = true;
+          }
+          if (descL.includes(term)) {
+            score += 4;
+            matched = true;
+          }
+          if (contentL.includes(term)) {
+            score += 2;
+            matched = true;
+          }
+          if (!matched) return { item, score: 0 };
+        }
+        return { item, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    activeIdx = matches.length > 0 ? 0 : -1;
+    countEl.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'}`;
+
+    if (matches.length === 0) {
+      resultsEl.innerHTML = `<p class="px-3 py-8 text-center text-sm text-[var(--text-muted)]">No results for "<strong>${escapeHtml(query)}</strong>".</p>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matches
+      .slice(0, 12)
+      .map(({ item }) => {
+        const snippet = buildSnippet(item.content, item.description, query);
+        return `
+          <a href="${item.url}" data-search-item class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--bg-subtle)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm text-[var(--text-heading)]">${highlightMatch(item.title, query)}</span>
+              <span class="shrink-0 text-xs text-[var(--text-faint)]">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">${highlightMatch(snippet, query)}</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[0.7rem] text-[var(--text-faint)]">
+              ${item.categories.map((c) => `<span class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5">${escapeHtml(c)}</span>`).join('')}
+              ${item.tags.slice(0, 4).map((t) => `<span>#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </a>`;
+      })
+      .join('');
+
+    updateSelection();
+  }
+
+  function openSearch() {
+    if (!modal || !input) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    input.focus();
+    input.select();
+    renderResults(input.value);
+  }
+
+  function closeSearch() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  trigger?.addEventListener('click', openSearch);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeSearch();
+  });
+
+  input?.addEventListener('input', () => {
+    renderResults(input.value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const isModalOpen = modal && !modal.classList.contains('hidden');
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isModalOpen) closeSearch();
+      else openSearch();
+      return;
+    }
+
+    if (
+      !isModalOpen &&
+      e.key === '/' &&
+      !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+    ) {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+
+    if (!isModalOpen) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSearch();
+      return;
+    }
+
+    const items = Array.from(
+      resultsEl?.querySelectorAll<HTMLAnchorElement>('[data-search-item]') ?? [],
+    );
+    if (items.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % items.length;
+      updateSelection();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + items.length) % items.length;
+      updateSelection();
+    } else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      items[activeIdx]?.click();
+    }
+  });
+</script>

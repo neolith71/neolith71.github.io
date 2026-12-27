@@ -1,0 +1,139 @@
+---
+import type { MarkdownHeading } from 'astro';
+import {
+  getPublishedPosts,
+  getRecentlyUpdated,
+  getTagsList,
+  getPostUrl,
+} from '@/utils/posts';
+import { SITE } from '@/config/site';
+
+interface Props {
+  headings?: MarkdownHeading[];
+  showToc?: boolean;
+}
+
+const { headings = [], showToc = false } = Astro.props;
+
+const allPosts = await getPublishedPosts();
+const recentPosts = getRecentlyUpdated(allPosts, SITE.recentlyUpdatedCount);
+const trendingTags = getTagsList(allPosts).slice(0, SITE.trendingTagsCount);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<aside
+  aria-label="Secondary panel"
+  class="hidden w-[260px] shrink-0 xl:block"
+>
+  <div class="sticky top-14 flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto px-5 py-8">
+    <!-- Recently Updated -->
+    <section>
+      <h2 class="mb-3 border-l-2 border-[var(--border)] pl-3 text-xs font-bold tracking-wider uppercase text-[var(--text-heading)]">
+        Recently Updated
+      </h2>
+      <ul class="space-y-2.5 pl-3 text-[0.87rem]">
+        {recentPosts.map((post) => (
+          <li>
+            <a
+              href={getPostUrl(post)}
+              class="line-clamp-2 leading-snug text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              {post.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Trending Tags -->
+    {trendingTags.length > 0 && (
+      <section>
+        <h2 class="mb-3 border-l-2 border-[var(--border)] pl-3 text-xs font-bold tracking-wider uppercase text-[var(--text-heading)]">
+          Trending Tags
+        </h2>
+        <div class="flex flex-wrap gap-1.5 pl-3">
+          {trendingTags.map((tag) => (
+            <a
+              href={`/tags/${tag.slug}/`}
+              class="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+            >
+              {tag.name}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Sticky Table of Contents (Post Pages Only) -->
+    {showToc && tocHeadings.length > 0 && (
+      <section id="desktop-toc">
+        <h2 class="mb-3 border-l-2 border-[var(--border)] pl-3 text-xs font-bold tracking-wider uppercase text-[var(--text-heading)]">
+          Contents
+        </h2>
+        <nav aria-label="Table of contents" class="border-l border-[var(--border-subtle)] pl-3">
+          <ul class="space-y-1.5 text-[0.84rem]">
+            {tocHeadings.map((heading) => (
+              <li class={heading.depth === 3 ? 'pl-3.5' : ''}>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link={heading.slug}
+                  class="toc-link block truncate py-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
+    )}
+  </div>
+</aside>
+
+<style>
+  .toc-link.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  function initTocSpy() {
+    const tocLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
+    );
+    if (tocLinks.length === 0) return;
+
+    const headingElements = tocLinks
+      .map((link) => {
+        const id = link.dataset.tocLink;
+        return id ? document.getElementById(id) : null;
+      })
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (headingElements.length === 0) return;
+
+    const setActive = (id: string) => {
+      for (const link of tocLinks) {
+        link.classList.toggle('active', link.dataset.tocLink === id);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 },
+    );
+
+    headingElements.forEach((el) => observer.observe(el));
+    setActive(headingElements[0].id);
+  }
+
+  initTocSpy();
+</script>

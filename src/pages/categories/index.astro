@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCategoriesTree, getPublishedPosts } from '@/utils/posts';
+
+const posts = await getPublishedPosts();
+const categories = getCategoriesTree(posts);
+---
+
+<BaseLayout
+  title="Categories"
+  description="Browse all writing, notes, and learning logs by category."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Categories' },
+  ]}
+>
+  <header class="mb-8">
+    <h1 class="text-3xl font-black tracking-tight text-[var(--text-heading)]">Categories</h1>
+    <p class="mt-2 text-sm text-[var(--text-muted)]">
+      Organized into top-level streams and nested topics.
+    </p>
+  </header>
+
+  <div class="space-y-3">
+    {categories.map((cat) => (
+      <div class="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
+        <div class="flex items-center justify-between px-5 py-4">
+          <a
+            href={`/categories/${cat.slug}/`}
+            class="flex items-center gap-3 font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-[var(--text-muted)]">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+            </svg>
+            <span>{cat.name}</span>
+          </a>
+          <span class="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+            {cat.count} {cat.count === 1 ? 'post' : 'posts'}
+          </span>
+        </div>
+
+        {cat.subcategories.length > 0 && (
+          <ul class="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/35">
+            {cat.subcategories.map((sub) => (
+              <li class="flex items-center justify-between px-5 py-3 pl-11 text-sm">
+                <a
+                  href={`/categories/${sub.slug}/`}
+                  class="flex items-center gap-2.5 text-[var(--text-main)] transition-colors hover:text-[var(--accent)]"
+                >
+                  <span class="text-[var(--text-faint)]">└</span>
+                  <span>{sub.name}</span>
+                </a>
+                <span class="text-xs text-[var(--text-muted)]">
+                  {sub.count} {sub.count === 1 ? 'post' : 'posts'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE.author} — technical notes, research explorations, and reading journal.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'About' },
+  ]}
+>
+  <article class="mx-auto max-w-3xl">
+    <header class="mb-8 border-b border-[var(--border-subtle)] pb-5">
+      <h1 class="text-3xl font-black tracking-tight text-[var(--text-heading)]">About</h1>
+    </header>
+
+    <div class="chirpy-prose prose dark:prose-invert">
+      <p>
+        I'm <strong>{SITE.author}</strong> (<code>neolith71</code>). <strong>{SITE.title}</strong>{' '}
+        is my public notebook for breaking down ideas across computing, mathematics, and the
+        natural sciences—and for keeping a structured journal of what I read and study.
+      </p>
+
+      <h2>Areas of Focus</h2>
+      <ul>
+        <li>
+          <strong>Computer Science &amp; Software Engineering</strong> — Algorithms, software
+          architecture, and building reliable tools.
+        </li>
+        <li>
+          <strong>AI, Machine Learning &amp; Mathematics</strong> — Optimization, statistical
+          foundations, and mathematical intuition behind learning systems.
+        </li>
+        <li>
+          <strong>Systems, Linux &amp; Infrastructure</strong> — Operating systems, internals,
+          tooling, and reproducible workflows.
+        </li>
+        <li>
+          <strong>Physics &amp; Bioengineering</strong> — Physical principles, complex/living
+          systems, artificial life, and quantitative biology.
+        </li>
+      </ul>
+
+      <h2>How I Use This Space</h2>
+      <p>
+        Rather than letting study sessions and books fade into scattered files, I treat this site
+        as a working intellectual record organized into three main streams:
+      </p>
+      <ul>
+        <li>
+          <strong>Writing</strong> — Longer essays, synthesis pieces, and personal reflections.
+        </li>
+        <li>
+          <strong>Notes</strong> — Focused technical references, mathematical derivations,
+          diagrams, and minimal implementations.
+        </li>
+        <li>
+          <strong>Reading &amp; Study Journal</strong> — Tracking books, papers, and courses by
+          distilling their essence, preserving resonant quotes, and recording open questions.
+        </li>
+      </ul>
+
+      <h2>Currently Reading &amp; Studying</h2>
+      <blockquote>
+        <p>
+          A live snapshot of active study threads — edit this section directly in{' '}
+          <code>src/pages/about.astro</code> as your focus shifts.
+        </p>
+      </blockquote>
+      <ul>
+        <li>
+          <strong>Reading</strong> — <em>Add your current book(s) or paper list here</em>
+        </li>
+        <li>
+          <strong>Studying</strong> — Mathematical foundations of ML, systems fundamentals, and
+          quantitative biology / physics
+        </li>
+        <li>
+          <strong>Building</strong> — Maintaining this knowledge base and small exploratory code
+          experiments
+        </li>
+      </ul>
+
+      <h2>Projects &amp; Experiments</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/neolith71/neolith71.github.io" target="_blank" rel="noopener noreferrer">
+            <strong>neolith71.github.io</strong>
+          </a>{' '}
+          — This personal writing, technical notes, and study journal site built with Astro, KaTeX,
+          Mermaid, and MDX.
+        </li>
+        <li>
+          <a href="https://github.com/neolith71" target="_blank" rel="noopener noreferrer">
+            <strong>More on GitHub (@neolith71)</strong>
+          </a>{' '}
+          — Add your favorite open-source projects, lab scripts, or research prototypes here.
+        </li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>
+        You can find my code on{' '}
+        <a href="https://github.com/neolith71" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        , reach me by email at{' '}
+        <a href="mailto:abdullamuhammad997@gmail.com">abdullamuhammad997@gmail.com</a>, or follow
+        new entries via <a href="/rss.xml">RSS</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

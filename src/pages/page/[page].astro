@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getPublishedPosts, sortPostsForHome, type PostEntry } from '@/utils/posts';
+import { SITE } from '@/config/site';
+
+export async function getStaticPaths() {
+  const allPosts = sortPostsForHome(await getPublishedPosts());
+  const totalPages = Math.ceil(allPosts.length / SITE.postsPerPage);
+  const paths = [];
+
+  for (let page = 2; page <= totalPages; page++) {
+    const start = (page - 1) * SITE.postsPerPage;
+    paths.push({
+      params: { page: String(page) },
+      props: {
+        posts: allPosts.slice(start, start + SITE.postsPerPage),
+        currentPage: page,
+        totalPages,
+      },
+    });
+  }
+
+  return paths;
+}
+
+interface Props {
+  posts: PostEntry[];
+  currentPage: number;
+  totalPages: number;
+}
+
+const { posts, currentPage, totalPages } = Astro.props;
+const prevHref = currentPage === 2 ? '/' : `/page/${currentPage - 1}/`;
+const nextHref = currentPage < totalPages ? `/page/${currentPage + 1}/` : null;
+---
+
+<BaseLayout
+  title={`Page ${currentPage}`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: `Page ${currentPage}` },
+  ]}
+>
+  <section aria-label={`Posts page ${currentPage}`} class="space-y-4">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+
+  <nav aria-label="Pagination" class="mt-10 flex items-center justify-center gap-2 text-sm">
+    <a
+      href={prevHref}
+      class="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    >
+      Prev
+    </a>
+    {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+      <a
+        href={pageNum === 1 ? '/' : `/page/${pageNum}/`}
+        aria-current={pageNum === currentPage ? 'page' : undefined}
+        class:list={[
+          'rounded-lg border px-3 py-1.5 font-medium transition-colors',
+          pageNum === currentPage
+            ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+        ]}
+      >
+        {pageNum}
+      </a>
+    ))}
+    {nextHref ? (
+      <a
+        href={nextHref}
+        class="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        Next
+      </a>
+    ) : (
+      <span class="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[var(--text-faint)]">
+        Next
+      </span>
+    )}
+  </nav>
+</BaseLayout>

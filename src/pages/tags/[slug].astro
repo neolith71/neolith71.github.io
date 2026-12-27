@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  formatDate,
+  getPostUrl,
+  getPublishedPosts,
+  getTagsList,
+  type TagInfo,
+} from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = getTagsList(posts);
+  return tags.map((tag) => ({
+    params: { slug: tag.slug },
+    props: { tag },
+  }));
+}
+
+interface Props {
+  tag: TagInfo;
+}
+
+const { tag } = Astro.props;
+---
+
+<BaseLayout
+  title={`Tag: #${tag.name}`}
+  description={`Posts tagged with #${tag.name}.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Tags', href: '/tags/' },
+    { label: `#${tag.name}` },
+  ]}
+>
+  <header class="mb-8 flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+    <h1 class="text-3xl font-black tracking-tight text-[var(--text-heading)]">
+      #{tag.name}
+    </h1>
+    <span class="text-sm text-[var(--text-muted)]">
+      {tag.count} {tag.count === 1 ? 'post' : 'posts'}
+    </span>
+  </header>
+
+  <ul class="divide-y divide-[var(--border-subtle)]">
+    {tag.posts.map((post) => (
+      <li class="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4">
+        <a
+          href={getPostUrl(post)}
+          class="font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
+        >
+          {post.data.title}
+        </a>
+        <time
+          datetime={post.data.pubDate.toISOString()}
+          class="shrink-0 text-xs text-[var(--text-muted)]"
+        >
+          {formatDate(post.data.pubDate)}
+        </time>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

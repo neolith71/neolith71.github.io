@@ -1,0 +1,23 @@
+---
+interface Props {
+  type?: 'info' | 'tip' | 'important' | 'warning' | 'danger';
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+
+const defaultTitles: Record<NonNullable<Props['type']>, string> = {
+  info: 'Note',
+  tip: 'Tip',
+  important: 'Important',
+  warning: 'Warning',
+  danger: 'Caution',
+};
+---
+
+<aside class={`callout callout-${type}`} data-callout={type}>
+  <div class="callout-title">{title ?? defaultTitles[type]}</div>
+  <div class="callout-body">
+    <slot />
+  </div>
+</aside>

@@ -1,0 +1,68 @@
+---
+title: "Learning in Public: Interactive MDX Notes"
+description: "A sample learning log demonstrating interactive MDX components—including collapsible deep-dives, callouts, and step-by-step walkthrough widgets."
+pubDate: 2026-12-26
+categories:
+  - Learning
+tags:
+  - learning
+  - mdx
+  - astro
+pin: false
+draft: true
+toc: true
+comments: true
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Collapsible from '@/components/mdx/Collapsible.astro';
+import StepExplorer from '@/components/mdx/StepExplorer.astro';
+
+Most of your notes can stay plain `.md` files for maximum portability. Whenever a concept benefits from interactivity—like stepping through an algorithm, hiding a proof until you try it yourself, or embedding a visual widget—save the post with a `.mdx` extension and import components directly.
+
+<Callout type="tip" title="When to Use .md vs .mdx">
+  Use <code>.md</code> for everyday writing, math notes, and Mermaid diagrams. Switch to <code>.mdx</code> when you want custom interactive components embedded right inside the article flow.
+</Callout>
+
+## A Simple Learning Loop
+
+Here is the three-stage workflow I use when studying a new paper or technical topic—click the tabs below to step through each phase:
+
+<StepExplorer
+  heading="Active Study Workflow"
+  steps={[
+    {
+      title: 'Capture',
+      summary:
+        'Start with a rough draft post (`draft: true`) while reading. Paste key definitions, questions, and confusing transitions without worrying about polish.',
+      formula: 'npm run new -- "Paper Notes" --category "Learning" --draft',
+      takeaway: 'Lowering friction early ensures insights actually get written down.',
+    },
+    {
+      title: 'Distill',
+      summary:
+        'Rewrite the core mechanism in your own words. Add a short diagram or minimal code example that reproduces the main claim.',
+      formula: 'Concept -> Minimal Example -> Visual / Equation',
+      takeaway: 'If you cannot build a toy example, you have spotted the exact gap in your understanding.',
+    },
+    {
+      title: 'Publish',
+      summary:
+        'Remove `draft: true`, tag the note cleanly, and push to GitHub. Future-you now has a searchable reference.',
+      formula: 'git add . && git commit -m "Add paper notes" && git push',
+      takeaway: 'Published notes compound over time into a personal textbook.',
+    },
+  ]}
+/>
+
+## Hiding Details with Collapsible Blocks
+
+Collapsible sections are handy for worked solutions, side proofs, or setup details that shouldn't interrupt the main narrative:
+
+<Collapsible title="Example: Why Astro + Static Search Works Great for Personal Notes">
+  Because every post compiles to pure static HTML and CSS at build time, pages load near-instantly on GitHub Pages with zero database or server cost. Client-side JavaScript is only loaded where needed (search modal, Mermaid diagrams, theme toggle, and interactive MDX widgets).
+</Collapsible>
+
+## What's Next
+
+Try running `npm run new` to create your own first entry, or edit `src/pages/about.astro` and `src/config/site.ts` to make this space yours!

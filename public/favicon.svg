@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cellular automaton emblem">
+  <rect width="64" height="64" rx="14" fill="#111618" />
+  <!-- Subtle grid lines -->
+  <g stroke="#1f332c" stroke-width="1">
+    <line x1="16" y1="12" x2="16" y2="52" />
+    <line x1="26.6" y1="12" x2="26.6" y2="52" />
+    <line x1="37.3" y1="12" x2="37.3" y2="52" />
+    <line x1="48" y1="12" x2="48" y2="52" />
+    <line x1="12" y1="16" x2="52" y2="16" />
+    <line x1="12" y1="26.6" x2="52" y2="26.6" />
+    <line x1="12" y1="37.3" x2="52" y2="37.3" />
+    <line x1="12" y1="48" x2="52" y2="48" />
+  </g>
+  <!-- Game of Life Glider motif in Academic Emerald -->
+  <rect x="28" y="17.5" width="8" height="8" rx="1.8" fill="#6ee7b7" />
+  <rect x="38.5" y="28" width="8" height="8" rx="1.8" fill="#10b981" />
+  <rect x="17.5" y="38.5" width="8" height="8" rx="1.8" fill="#047857" />
+  <rect x="28" y="38.5" width="8" height="8" rx="1.8" fill="#10b981" />
+  <rect x="38.5" y="38.5" width="8" height="8" rx="1.8" fill="#6ee7b7" />
+</svg>

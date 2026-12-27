@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  formatDate,
+  getAllCategoriesFlat,
+  getPostUrl,
+  getPublishedPosts,
+  type FlatCategory,
+} from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const categories = getAllCategoriesFlat(posts);
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: FlatCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<BaseLayout
+  title={`Category: ${category.name}`}
+  description={`Posts filed under ${category.name}.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Categories', href: '/categories/' },
+    { label: category.name },
+  ]}
+>
+  <header class="mb-8 flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+    <div>
+      {category.parent && (
+        <p class="mb-1 text-xs font-medium text-[var(--text-muted)]">
+          {category.parent} ›
+        </p>
+      )}
+      <h1 class="text-3xl font-black tracking-tight text-[var(--text-heading)]">
+        {category.name}
+      </h1>
+    </div>
+    <span class="text-sm text-[var(--text-muted)]">
+      {category.posts.length} {category.posts.length === 1 ? 'post' : 'posts'}
+    </span>
+  </header>
+
+  <ul class="divide-y divide-[var(--border-subtle)]">
+    {category.posts.map((post) => (
+      <li class="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4">
+        <a
+          href={getPostUrl(post)}
+          class="font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
+        >
+          {post.data.title}
+        </a>
+        <time
+          datetime={post.data.pubDate.toISOString()}
+          class="shrink-0 text-xs text-[var(--text-muted)]"
+        >
+          {formatDate(post.data.pubDate)}
+        </time>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
