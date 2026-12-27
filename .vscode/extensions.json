@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "yzhang.markdown-all-in-one",
+    "bierner.markdown-mermaid",
+    "unifiedjs.vscode-mdx",
+    "astro-build.astro-vscode",
+    "streetsidesoftware.code-spell-checker"
+  ]
+}

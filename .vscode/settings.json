@@ -1,0 +1,26 @@
+{
+  "search.exclude": {
+    "dist/**": true,
+    ".astro/**": true,
+    "package-lock.json": true
+  },
+  "files.watcherExclude": {
+    "**/dist/**": true,
+    "**/.astro/**": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "on"
+    },
+    "editor.snippetSuggestions": "top",
+    "editor.tabCompletion": "on"
+  },
+  "[mdx]": {
+    "editor.wordWrap": "on",
+    "editor.snippetSuggestions": "top",
+    "editor.tabCompletion": "on"
+  }
+}

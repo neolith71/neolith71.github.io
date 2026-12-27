@@ -1,0 +1,116 @@
+{
+  "Reading Journal Book Quote": {
+    "scope": "markdown,mdx",
+    "prefix": "quote",
+    "body": [
+      "> \"${1:Paste quote here.}\"",
+      "> <footer>— ${2:Author Name}, <em>${3:Book or Paper Title}</em></footer>",
+      "$0"
+    ],
+    "description": "Insert a formatted book/paper quote with attribution"
+  },
+  "Reading & Study Journal Template": {
+    "scope": "markdown,mdx",
+    "prefix": "readinglog",
+    "body": [
+      "## Essence",
+      "",
+      "${1:Summarize the core thesis or idea in 2–3 crisp sentences.}",
+      "",
+      "## Key Notes",
+      "",
+      "- ${2:First core takeaway}",
+      "- ${3:Second core takeaway}",
+      "",
+      "## Notable Quotes",
+      "",
+      "> \"${4:Resonant quote from the text.}\"",
+      "> <footer>— ${5:Author}, <em>${6:Title}</em></footer>",
+      "",
+      "## Open Questions & Connections",
+      "",
+      "- ${7:What does this connect to or leave unresolved?}",
+      "$0"
+    ],
+    "description": "Insert a structured Reading & Study Journal outline"
+  },
+  "Chirpy Callout Box": {
+    "scope": "markdown,mdx",
+    "prefix": "callout",
+    "body": [
+      "> [!${1|TIP,NOTE,IMPORTANT,WARNING,CAUTION|}] ${2:Optional Title}",
+      "> ${3:Write callout body here.}",
+      "$0"
+    ],
+    "description": "Insert a Markdown callout box (TIP, NOTE, IMPORTANT, WARNING, CAUTION)"
+  },
+  "KaTeX Display Math Block": {
+    "scope": "markdown,mdx",
+    "prefix": "math",
+    "body": [
+      "$$",
+      "${1:\\nabla_\\theta \\mathcal{L}(\\theta)}",
+      "$$",
+      "$0"
+    ],
+    "description": "Insert a KaTeX display math equation block"
+  },
+  "Mermaid Flowchart Diagram": {
+    "scope": "markdown,mdx",
+    "prefix": "mermaid",
+    "body": [
+      "```mermaid",
+      "flowchart ${1|LR,TD|}",
+      "    A[\"${2:Input}\"] --> B[\"${3:Process}\"]",
+      "    B --> C[\"${4:Output}\"]",
+      "```",
+      "$0"
+    ],
+    "description": "Insert a Mermaid diagram block"
+  },
+  "Image Figure with Caption": {
+    "scope": "markdown,mdx",
+    "prefix": "figure",
+    "body": [
+      "![${1:Alt text describing the image}](/images/${2:image.png})",
+      "*${3:Figure caption shown below the image.}*",
+      "$0"
+    ],
+    "description": "Insert an image from public/images/ with an italic caption"
+  },
+  "MDX Collapsible Proof / Deep Dive": {
+    "scope": "mdx",
+    "prefix": "collapsible",
+    "body": [
+      "<Collapsible title=\"${1:Expand for details / proof}\">",
+      "  ${2:Hidden content goes here.}",
+      "</Collapsible>",
+      "$0"
+    ],
+    "description": "Insert an MDX Collapsible component"
+  },
+  "MDX Interactive StepExplorer": {
+    "scope": "mdx",
+    "prefix": "stepexplorer",
+    "body": [
+      "<StepExplorer",
+      "  heading=\"${1:Walkthrough}\"",
+      "  steps={[",
+      "    {",
+      "      title: '${2:Step 1}',",
+      "      summary: '${3:Explain step 1.}',",
+      "      formula: '${4:x -> y}',",
+      "      takeaway: '${5:Core insight for step 1.}',",
+      "    },",
+      "    {",
+      "      title: '${6:Step 2}',",
+      "      summary: '${7:Explain step 2.}',",
+      "      takeaway: '${8:Core insight for step 2.}',",
+      "    },",
+      "  ]}",
+      "/>",
+      "$0"
+    ],
+    "description": "Insert an MDX StepExplorer interactive widget"
+  }
+}
