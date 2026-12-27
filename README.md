@@ -39,7 +39,12 @@ Open `http://localhost:4321` in your browser.
 
 ## Writing & Publishing New Posts
 
-Use the built-in CLI helper to scaffold a new post with valid frontmatter:
+### Option A: Browser Editors (Write from the Web)
+- **Pages CMS (easiest "Sign in with GitHub")**: Visit [app.pagescms.org](https://app.pagescms.org), sign in with GitHub, and select `neolith71/neolith71.github.io` (configured via `.pages.yml`).
+- **On-Site Admin (`/admin`)**: Visit [https://neolith71.github.io/admin/](https://neolith71.github.io/admin/) (powered by Sveltia CMS via `public/admin/`), click **Sign in with Token**, and paste a GitHub Personal Access Token with **Contents: Read and write** permission on `neolith71/neolith71.github.io`.
+
+### Option B: VS Code / CLI
+Use VS Code's `Tasks: Run Task` → **New Post (Interactive)** or run the CLI helper:
 
 ```bash
 # Interactive prompt

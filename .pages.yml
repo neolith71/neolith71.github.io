@@ -1,0 +1,84 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Posts & Notes
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      fields:
+        - title
+        - pubDate
+        - categories
+        - draft
+      primary: title
+      sort:
+        - pubDate
+        - title
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: Short 1–2 sentence summary shown on Home cards and search results.
+      - name: pubDate
+        label: Published Date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated Date
+        type: date
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+        default:
+          - Writing
+        description: "Top-level category first, optional subcategory second (e.g. Notes, Math)."
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: pin
+        label: Pin to Top
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Drafts stay hidden from the live site until turned off.
+      - name: toc
+        label: Table of Contents
+        type: boolean
+        default: true
+      - name: comments
+        label: Enable Comments
+        type: boolean
+        default: true
+      - name: image
+        label: Cover Image
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: Alt Text
+            type: string
+          - name: caption
+            label: Caption
+            type: string
+      - name: body
+        label: Body
+        type: rich-text

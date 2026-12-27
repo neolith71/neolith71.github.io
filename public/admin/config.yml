@@ -1,0 +1,172 @@
+backend:
+  name: github
+  repo: neolith71/neolith71.github.io
+  branch: main
+
+site_url: https://neolith71.github.io
+display_url: https://neolith71.github.io
+logo_url: /avatar.svg
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts & Notes (.md)
+    label_singular: Post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields:
+      - pubDate
+      - title
+      - draft
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Description
+        name: description
+        widget: text
+        required: true
+        hint: Short 1–2 sentence summary shown on Home cards and search results.
+      - label: Published Date
+        name: pubDate
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: true
+      - label: Updated Date
+        name: updatedDate
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+        default: ""
+      - label: Categories
+        name: categories
+        widget: list
+        default:
+          - Writing
+        hint: "Examples: Writing, Notes, Math (subcategories follow the parent), Learning, Reading"
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: "Comma-separated or list items, e.g. physics, bioengineering, reading-journal"
+      - label: Pin to Top
+        name: pin
+        widget: boolean
+        default: false
+        required: false
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Drafts are hidden from production builds on neolith71.github.io.
+      - label: Show Table of Contents
+        name: toc
+        widget: boolean
+        default: true
+        required: false
+      - label: Enable Comments
+        name: comments
+        widget: boolean
+        default: true
+        required: false
+      - label: Cover Image
+        name: image
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - label: Image File
+            name: src
+            widget: image
+            required: false
+          - label: Alt Text
+            name: alt
+            widget: string
+            required: false
+          - label: Caption
+            name: caption
+            widget: string
+            required: false
+      - label: Body
+        name: body
+        widget: markdown
+        required: true
+
+  - name: mdx_posts
+    label: Interactive MDX Posts (.mdx)
+    label_singular: MDX Post
+    folder: src/content/posts
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{pubDate}}"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Description
+        name: description
+        widget: text
+        required: true
+      - label: Published Date
+        name: pubDate
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: true
+      - label: Updated Date
+        name: updatedDate
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+        default: ""
+      - label: Categories
+        name: categories
+        widget: list
+        default:
+          - Learning
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+      - label: Pin to Top
+        name: pin
+        widget: boolean
+        default: false
+        required: false
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Show Table of Contents
+        name: toc
+        widget: boolean
+        default: true
+        required: false
+      - label: Enable Comments
+        name: comments
+        widget: boolean
+        default: true
+        required: false
+      - label: Body
+        name: body
+        widget: markdown
+        required: true
