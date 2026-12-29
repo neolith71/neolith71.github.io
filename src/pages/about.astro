@@ -1,33 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/config/site';
-
-const selectedWork = [
-  {
-    title: 'Differential Walker Bot',
-    tag: 'Simulation & Embodied AI',
-    description:
-      'Explored locomotion and goal-directed behaviour in a simulated robotic system using Taichi. Implemented a differential walker that learns to navigate towards a target, exploring the intersection of simulation, optimization, and embodied intelligence.',
-  },
-  {
-    title: 'Physics-Informed Neural Network: Damped Harmonic Oscillator',
-    tag: 'SciML / PINN',
-    description:
-      'Implemented a Physics-Informed Neural Network (PINN) to model a damped harmonic oscillator. Explored how incorporating governing physical laws into neural network training enables the model to capture system dynamics and predict oscillatory behaviour beyond the observed data.',
-  },
-  {
-    title: 'Active Inference – Undergraduate Thesis',
-    tag: 'Undergraduate Thesis',
-    description:
-      'Explored Active Inference as a framework for understanding perception, learning, and adaptive behaviour in intelligent systems. Investigated the theoretical foundations of the Free Energy Principle and the role of perception-action loops in agent-environment interactions.',
-  },
-  {
-    title: 'Computational Biology – Internship & Workshops',
-    tag: 'Bioinformatics',
-    description:
-      'Gained exposure to computational biology and bioinformatics through internships and workshops. Explored genomic data analysis techniques and workflows, including Whole Genome Sequencing (WGS) and RNA sequencing (RNA-seq).',
-  },
-];
+import { SELECTED_WORK } from '@/data/projects';
 ---
 
 <BaseLayout
@@ -53,24 +27,18 @@ const selectedWork = [
       </p>
 
       <h2>Selected Projects &amp; Experience</h2>
-
-      <div class="not-prose mt-5 space-y-4">
-        {selectedWork.map((item) => (
-          <section class="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-[var(--shadow-card)]">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="m-0 text-base font-bold text-[var(--text-heading)]">
-                {item.title}
-              </h3>
-              <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
-                {item.tag}
-              </span>
-            </div>
-            <p class="mt-2.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--text-main)]">
-              {item.description}
-            </p>
-          </section>
+      <p>
+        A few highlights of my work — see the full details on the{' '}
+        <a href="/projects/">Projects &amp; Experience</a> page:
+      </p>
+      <ul>
+        {SELECTED_WORK.map((item) => (
+          <li>
+            <a href={`/projects/#${item.id}`}>{item.title}</a>{' '}
+            <span class="text-xs text-[var(--text-muted)]">({item.tag})</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <h2>Contact</h2>
       <p>

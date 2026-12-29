@@ -12,6 +12,7 @@ const navItems = [
   { label: 'Categories', href: '/categories/', match: (p: string) => p.startsWith('/categories') },
   { label: 'Tags', href: '/tags/', match: (p: string) => p.startsWith('/tags') },
   { label: 'Archives', href: '/archives/', match: (p: string) => p.startsWith('/archives') },
+  { label: 'Projects', href: '/projects/', match: (p: string) => p.startsWith('/projects') },
   { label: 'About', href: '/about/', match: (p: string) => p.startsWith('/about') },
 ];
 ---
@@ -93,6 +94,13 @@ const navItems = [
                   <rect width="20" height="5" x="2" y="3" rx="1" />
                   <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
                   <path d="M10 12h4" />
+                </svg>
+              )}
+              {item.label === 'Projects' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
                 </svg>
               )}
               {item.label === 'About' && (
