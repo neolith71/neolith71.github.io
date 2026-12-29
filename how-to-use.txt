@@ -1,0 +1,194 @@
+ABDULLAH'S NOTES — HOW TO USE & PUBLISHING GUIDE
+Live site: https://neolith71.github.io
+
+================================================================================
+1. WHICH WAY SHOULD I USE TO WRITE?
+================================================================================
+
+All publishing workflows edit the exact same Markdown/MDX files in
+src/content/posts/ on the `main` branch. Every save or push triggers GitHub
+Actions and updates https://neolith71.github.io/ in ~1 minute.
+
+- VS Code (Local)
+  Best for: Heavy writing, live preview of math/Mermaid/MDX widgets, snippets.
+  Where: /home/neolith/Workspace/mywebsite (Git SSH already configured).
+
+- Pages CMS (Web)
+  Best for: Fastest browser & mobile writing with a Notion-like UI.
+  Where: https://app.pagescms.org  ->  Sign in with GitHub.
+
+- On-Site Admin (/admin — Sveltia CMS)
+  Best for: Writing directly from your own site URL (.md and .mdx).
+  Where: https://neolith71.github.io/admin/  ->  One-time GitHub token.
+
+- GitHub Web (github.dev)
+  Best for: Quick typo fixes from any browser.
+  Where: Press `.` on https://github.com/neolith71/neolith71.github.io
+
+GOLDEN RULE FOR MIXING LOCAL & BROWSER EDITING:
+Whenever you publish a post from Pages CMS, /admin, or GitHub, run `git pull`
+(or click "Sync Changes" in VS Code's Source Control sidebar) before editing
+locally so your machine stays up to date.
+
+
+================================================================================
+2. WAY 1: WRITING & PUBLISHING IN VS CODE
+================================================================================
+
+1) Open the Workspace
+   Open /home/neolith/Workspace/mywebsite in VS Code.
+   - Always edit source files inside src/ and public/ (dist/ is auto-generated).
+   - When prompted, click "Install All" for the recommended extensions in
+     .vscode/extensions.json (Markdown All in One, Mermaid Preview, MDX,
+     Astro, Code Spell Checker).
+
+2) Built-In VS Code Tasks (Ctrl+Shift+P -> "Tasks: Run Task")
+   - "Start Dev Preview (localhost:4321)": starts Astro dev server with live
+     reload. Draft posts (draft: true) show locally with a Draft badge.
+   - "New Post (Interactive)": prompts for title, categories, tags, .md/.mdx,
+     and draft status, creates src/content/posts/<slug>.md(x), and opens it.
+   - "Type Check & Production Build" (Ctrl+Shift+B): runs astro check + build.
+
+   CLI alternative in terminal:
+     npm run new -- "My Note" --category "Notes,Physics" --tags "physics,notes"
+
+3) Tab-Complete Writing Snippets (in any .md or .mdx post, type prefix + Tab)
+   - readinglog   : Reading & Study Journal outline (Essence, Key Notes, Quotes, Questions)
+   - quote        : Formatted book/paper quote with author & title attribution
+   - callout      : Chirpy callout box (TIP, NOTE, IMPORTANT, WARNING, CAUTION)
+   - math         : KaTeX $$ ... $$ display equation block
+   - mermaid      : Mermaid diagram fenced block
+   - figure       : Image from /images/ with italic caption
+   - collapsible  : Interactive MDX <Collapsible> block (.mdx files)
+   - stepexplorer : Interactive MDX <StepExplorer> widget (.mdx files)
+
+4) Adding Images to Posts
+   Drop images into public/images/ and reference them as:
+     ![Short alt text](/images/my-diagram.png)
+     *Optional caption shown below the image (click any image to zoom).*
+
+5) Publishing from VS Code
+   - Ensure `draft: false` in frontmatter when ready to go live.
+   - Open Source Control (Ctrl+Shift+G), enter a commit message, and click
+     Commit -> Sync Changes (or run: git add . && git commit -m "Add post" && git push).
+
+
+================================================================================
+3. WAY 2: WRITING FROM YOUR OWN WEBSITE (/admin — SVELTIA CMS)
+================================================================================
+
+Mounted at https://neolith71.github.io/admin/ (public/admin/index.html + config.yml).
+
+One-Time Token Setup (~1 minute):
+1. Go to https://github.com/settings/personal-access-tokens/new
+2. Give it a name (e.g. "Abdullahs Notes Admin") and pick an expiration.
+3. Repository access -> Only select repositories -> neolith71.github.io
+4. Repository permissions -> Contents -> Read and write
+5. Generate and copy the token.
+
+Daily Use:
+1. Open https://neolith71.github.io/admin/
+2. Click "Sign in with Token" and paste your token (stored only in your browser).
+3. Pick "Posts & Notes (.md)" or "Interactive MDX Posts (.mdx)".
+4. Create/edit posts, upload images (saved to public/images/), toggle Draft/Pin,
+   and click Publish / Save.
+
+
+================================================================================
+4. WAY 3: WRITING WITH PAGES CMS (app.pagescms.org)
+================================================================================
+
+Configured via .pages.yml in the repository root.
+
+1. Open https://app.pagescms.org and click "Sign in with GitHub".
+2. Select neolith71/neolith71.github.io.
+3. Open "Posts & Notes" to write/edit posts, or "Media" to manage public/images/.
+4. Click Save to commit directly to `main` and auto-deploy.
+
+
+================================================================================
+5. WAY 4: QUICK EDITS ON GITHUB (github.dev)
+================================================================================
+
+Visit https://github.com/neolith71/neolith71.github.io and press `.` to open
+VS Code in the browser, or edit files directly inside src/content/posts/.
+
+
+================================================================================
+6. UPDATING YOUR PROJECTS & ABOUT PAGES
+================================================================================
+
+- Projects & Experience (/projects/ and summary links on /about/):
+  Edit src/data/projects.ts (single source of truth for both pages).
+  Drop project GIFs, plots, figures, or short MP4/WebM clips into
+  public/images/projects/ and add optional fields to any entry:
+
+    visuals: [
+      {
+        src: '/images/projects/walker-demo.gif',
+        alt: 'Differential walker navigating toward a target',
+        caption: 'Learned locomotion trajectory in Taichi.',
+        // kind: 'video', // uncomment for .mp4 / .webm clips
+      },
+    ],
+    highlights: ['Key finding or method bullet...'],
+    tools: ['Taichi', 'Python'],
+    links: {
+      repo: 'https://github.com/neolith71/your-repo',
+      writeup: '/posts/your-writeup-slug/',
+      demo: { label: 'Paper / Slides', href: 'https://...' },
+    },
+
+- About Page (/about/):
+  Edit your bio or contact links in src/pages/about.astro.
+
+
+================================================================================
+7. FRONTMATTER & MARKDOWN / MDX CHEAT SHEET
+================================================================================
+
+Frontmatter fields:
+  ---
+  title: "Post Title"
+  description: "Short 1-2 sentence summary shown on cards, search, and SEO."
+  pubDate: 2026-12-28
+  updatedDate: 2026-12-29 # optional
+  categories:
+    - Notes
+    - Physics # optional subcategory
+  tags:
+    - physics
+    - reading-journal
+  pin: false      # true pins post to top of Home
+  draft: false    # true shows in local `npm run dev`, hides from live site
+  toc: true       # toggle Table of Contents
+  comments: true  # toggle Giscus comments
+  image:          # optional hero image
+    src: /images/my-diagram.png
+    alt: "Descriptive alt text"
+    caption: "Optional caption"
+  ---
+
+Markdown features:
+- Inline math: $E = mc^2$
+- Display math:
+    $$
+    \theta_{t+1} = \theta_t - \eta \nabla_\theta \mathcal{L}(\theta_t)
+    $$
+- Callouts: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION]
+- Book quotes:
+    > "What I cannot create, I do not understand."
+    > <footer>— Richard P. Feynman</footer>
+- Mermaid diagrams: fenced ```mermaid blocks (auto-adapt to Light/Dark theme)
+- Draft demo templates: 3 sample posts live in src/content/posts/ with
+  draft: true — run `npm run dev` anytime to view live examples.
+
+
+================================================================================
+8. ENABLING GISCUS COMMENTS (OPTIONAL)
+================================================================================
+
+1. Enable Discussions in GitHub repo settings (neolith71/neolith71.github.io).
+2. Visit https://giscus.app, select neolith71/neolith71.github.io, and copy
+   data-repo-id and data-category-id.
+3. Paste them into SITE.giscus in src/config/site.ts, set enabled: true, and push.
