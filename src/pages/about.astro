@@ -1,11 +1,38 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/config/site';
+
+const selectedWork = [
+  {
+    title: 'Differential Walker Bot',
+    tag: 'Simulation & Embodied AI',
+    description:
+      'Explored locomotion and goal-directed behaviour in a simulated robotic system using Taichi. Implemented a differential walker that learns to navigate towards a target, exploring the intersection of simulation, optimization, and embodied intelligence.',
+  },
+  {
+    title: 'Physics-Informed Neural Network: Damped Harmonic Oscillator',
+    tag: 'SciML / PINN',
+    description:
+      'Implemented a Physics-Informed Neural Network (PINN) to model a damped harmonic oscillator. Explored how incorporating governing physical laws into neural network training enables the model to capture system dynamics and predict oscillatory behaviour beyond the observed data.',
+  },
+  {
+    title: 'Active Inference – Undergraduate Thesis',
+    tag: 'Undergraduate Thesis',
+    description:
+      'Explored Active Inference as a framework for understanding perception, learning, and adaptive behaviour in intelligent systems. Investigated the theoretical foundations of the Free Energy Principle and the role of perception-action loops in agent-environment interactions.',
+  },
+  {
+    title: 'Computational Biology – Internship & Workshops',
+    tag: 'Bioinformatics',
+    description:
+      'Gained exposure to computational biology and bioinformatics through internships and workshops. Explored genomic data analysis techniques and workflows, including Whole Genome Sequencing (WGS) and RNA sequencing (RNA-seq).',
+  },
+];
 ---
 
 <BaseLayout
   title="About"
-  description={`About ${SITE.author} — technical notes, research explorations, and reading journal.`}
+  description={`About ${SITE.author} — BS in Physics exploring AI, cybernetics, active inference, physics-informed ML, and computational biology.`}
   breadcrumbs={[
     { label: 'Home', href: '/' },
     { label: 'About' },
@@ -18,87 +45,32 @@ import { SITE } from '@/config/site';
 
     <div class="chirpy-prose prose dark:prose-invert">
       <p>
-        I'm <strong>{SITE.author}</strong> (<code>neolith71</code>). <strong>{SITE.title}</strong>{' '}
-        is my public notebook for breaking down ideas across computing, mathematics, and the
-        natural sciences—and for keeping a structured journal of what I read and study.
+        Hi, I'm <strong>{SITE.author}</strong>. I have a BS in Physics with interdisciplinary
+        interests in AI, Cybernetics, and Biology. I am particularly interested in intelligence,
+        learning, and self-regulation as phenomena that emerge across biological and artificial
+        systems. My interests include physics-informed machine learning, active inference, embodied
+        intelligence, computational modelling, and biological information processing.
       </p>
 
-      <h2>Areas of Focus</h2>
-      <ul>
-        <li>
-          <strong>Computer Science &amp; Software Engineering</strong> — Algorithms, software
-          architecture, and building reliable tools.
-        </li>
-        <li>
-          <strong>AI, Machine Learning &amp; Mathematics</strong> — Optimization, statistical
-          foundations, and mathematical intuition behind learning systems.
-        </li>
-        <li>
-          <strong>Systems, Linux &amp; Infrastructure</strong> — Operating systems, internals,
-          tooling, and reproducible workflows.
-        </li>
-        <li>
-          <strong>Physics &amp; Bioengineering</strong> — Physical principles, complex/living
-          systems, artificial life, and quantitative biology.
-        </li>
-      </ul>
+      <h2>Selected Projects &amp; Experience</h2>
 
-      <h2>How I Use This Space</h2>
-      <p>
-        Rather than letting study sessions and books fade into scattered files, I treat this site
-        as a working intellectual record organized into three main streams:
-      </p>
-      <ul>
-        <li>
-          <strong>Writing</strong> — Longer essays, synthesis pieces, and personal reflections.
-        </li>
-        <li>
-          <strong>Notes</strong> — Focused technical references, mathematical derivations,
-          diagrams, and minimal implementations.
-        </li>
-        <li>
-          <strong>Reading &amp; Study Journal</strong> — Tracking books, papers, and courses by
-          distilling their essence, preserving resonant quotes, and recording open questions.
-        </li>
-      </ul>
-
-      <h2>Currently Reading &amp; Studying</h2>
-      <blockquote>
-        <p>
-          A live snapshot of active study threads — edit this section directly in{' '}
-          <code>src/pages/about.astro</code> as your focus shifts.
-        </p>
-      </blockquote>
-      <ul>
-        <li>
-          <strong>Reading</strong> — <em>Add your current book(s) or paper list here</em>
-        </li>
-        <li>
-          <strong>Studying</strong> — Mathematical foundations of ML, systems fundamentals, and
-          quantitative biology / physics
-        </li>
-        <li>
-          <strong>Building</strong> — Maintaining this knowledge base and small exploratory code
-          experiments
-        </li>
-      </ul>
-
-      <h2>Projects &amp; Experiments</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/neolith71/neolith71.github.io" target="_blank" rel="noopener noreferrer">
-            <strong>neolith71.github.io</strong>
-          </a>{' '}
-          — This personal writing, technical notes, and study journal site built with Astro, KaTeX,
-          Mermaid, and MDX.
-        </li>
-        <li>
-          <a href="https://github.com/neolith71" target="_blank" rel="noopener noreferrer">
-            <strong>More on GitHub (@neolith71)</strong>
-          </a>{' '}
-          — Add your favorite open-source projects, lab scripts, or research prototypes here.
-        </li>
-      </ul>
+      <div class="not-prose mt-5 space-y-4">
+        {selectedWork.map((item) => (
+          <section class="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-[var(--shadow-card)]">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="m-0 text-base font-bold text-[var(--text-heading)]">
+                {item.title}
+              </h3>
+              <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
+                {item.tag}
+              </span>
+            </div>
+            <p class="mt-2.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--text-main)]">
+              {item.description}
+            </p>
+          </section>
+        ))}
+      </div>
 
       <h2>Contact</h2>
       <p>
