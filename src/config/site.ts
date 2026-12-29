@@ -21,7 +21,7 @@ export interface GiscusConfig {
 
 export const SITE = {
   /** Primary site title shown in the sidebar, header, and browser tabs */
-  title: "Abdullah's Notes",
+  title: 'Random Flights',
   /** Short subtitle displayed under your title in the left sidebar */
   tagline: 'Notes on computing, math, physics, bioengineering, and reading.',
   /** Meta description for SEO & OpenGraph */

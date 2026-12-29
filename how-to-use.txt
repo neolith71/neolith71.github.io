@@ -1,4 +1,4 @@
-ABDULLAH'S NOTES — HOW TO USE & PUBLISHING GUIDE
+RANDOM FLIGHTS — HOW TO USE & PUBLISHING GUIDE
 Live site: https://neolith71.github.io
 
 ================================================================================
@@ -81,7 +81,7 @@ Mounted at https://neolith71.github.io/admin/ (public/admin/index.html + config.
 
 One-Time Token Setup (~1 minute):
 1. Go to https://github.com/settings/personal-access-tokens/new
-2. Give it a name (e.g. "Abdullahs Notes Admin") and pick an expiration.
+2. Give it a name (e.g. "Random Flights Admin") and pick an expiration.
 3. Repository access -> Only select repositories -> neolith71.github.io
 4. Repository permissions -> Contents -> Read and write
 5. Generate and copy the token.

@@ -1,5 +1,5 @@
 ---
-title: "Welcome to Abdullah's Notes"
+title: "Welcome to Random Flights"
 description: "Why I started this site: a public notebook for technical derivations, systems notes, science explorations, and a reading & study journal."
 pubDate: 2026-12-28
 categories:
@@ -14,7 +14,7 @@ toc: true
 comments: true
 ---
 
-Welcome to **Abdullah's Notes** — my corner of the web for writing, technical study notes, and keeping track of what I read and learn.
+Welcome to **Random Flights** — my corner of the web for writing, technical study notes, and keeping track of what I read and learn.
 
 ## Why Keep a Public Notebook?
 

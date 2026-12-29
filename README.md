@@ -1,4 +1,4 @@
-# Abdullah's Notes
+# Random Flights
 
 Source code for **[neolith71.github.io](https://neolith71.github.io)** — a personal website, technical notebook, reading & study journal, and project showcase by **Muhammad Abdullah**.
 
