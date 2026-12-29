@@ -1,119 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Abdullah's Notes — Artificial Life Cellular Automaton Emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Abdullah's Notes — Markov Blanket Active Inference Emblem">
   <defs>
-    <radialGradient id="bg-grad" cx="50%" cy="46%" r="58%">
-      <stop offset="0%" stop-color="#172421" />
-      <stop offset="65%" stop-color="#111819" />
+    <radialGradient id="bg-grad" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#162924" />
+      <stop offset="68%" stop-color="#101a1b" />
       <stop offset="100%" stop-color="#0b1011" />
     </radialGradient>
     <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.22" />
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="circle-clip">
-      <circle cx="256" cy="256" r="218" />
-    </clipPath>
   </defs>
 
   <!-- Canvas -->
   <rect width="512" height="512" fill="url(#bg-grad)" />
-  <circle cx="256" cy="256" r="150" fill="url(#core-glow)" />
+  <circle cx="256" cy="256" r="144" fill="url(#core-glow)" />
 
-  <!-- Subtle Cellular Lattice Grid (26px pitch centered on 256,256) -->
-  <g clip-path="url(#circle-clip)" stroke="#34d399" stroke-opacity="0.09" stroke-width="1">
-    <line x1="74" y1="38" x2="74" y2="474" />
-    <line x1="100" y1="38" x2="100" y2="474" />
-    <line x1="126" y1="38" x2="126" y2="474" />
-    <line x1="152" y1="38" x2="152" y2="474" />
-    <line x1="178" y1="38" x2="178" y2="474" />
-    <line x1="204" y1="38" x2="204" y2="474" />
-    <line x1="230" y1="38" x2="230" y2="474" />
-    <line x1="256" y1="38" x2="256" y2="474" />
-    <line x1="282" y1="38" x2="282" y2="474" />
-    <line x1="308" y1="38" x2="308" y2="474" />
-    <line x1="334" y1="38" x2="334" y2="474" />
-    <line x1="360" y1="38" x2="360" y2="474" />
-    <line x1="386" y1="38" x2="386" y2="474" />
-    <line x1="412" y1="38" x2="412" y2="474" />
-    <line x1="438" y1="38" x2="438" y2="474" />
+  <!-- Outer External-States Boundary -->
+  <circle
+    cx="256"
+    cy="256"
+    r="196"
+    fill="none"
+    stroke="#047857"
+    stroke-opacity="0.5"
+    stroke-width="3"
+    stroke-dasharray="10 10"
+  />
 
-    <line x1="38" y1="74" x2="474" y2="74" />
-    <line x1="38" y1="100" x2="474" y2="100" />
-    <line x1="38" y1="126" x2="474" y2="126" />
-    <line x1="38" y1="152" x2="474" y2="152" />
-    <line x1="38" y1="178" x2="474" y2="178" />
-    <line x1="38" y1="204" x2="474" y2="204" />
-    <line x1="38" y1="230" x2="474" y2="230" />
-    <line x1="38" y1="256" x2="474" y2="256" />
-    <line x1="38" y1="282" x2="474" y2="282" />
-    <line x1="38" y1="308" x2="474" y2="308" />
-    <line x1="38" y1="334" x2="474" y2="334" />
-    <line x1="38" y1="360" x2="474" y2="360" />
-    <line x1="38" y1="386" x2="474" y2="386" />
-    <line x1="38" y1="412" x2="474" y2="412" />
-    <line x1="38" y1="438" x2="474" y2="438" />
-  </g>
+  <!-- Markov Blanket Perception-Action Feedback Loops -->
+  <!-- Top Arc (Sensory -> Action / Perception) -->
+  <path
+    d="M 124 256 A 132 132 0 0 1 388 256"
+    fill="none"
+    stroke="#6ee7b7"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+  <!-- Bottom Arc (Action -> Sensory / Feedback) -->
+  <path
+    d="M 388 256 A 132 132 0 0 1 124 256"
+    fill="none"
+    stroke="#10b981"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
 
-  <!-- Subtle Geometric Orbit & Diagonal Evolution Axes -->
-  <circle cx="256" cy="256" r="218" fill="none" stroke="#6ee7b7" stroke-opacity="0.16" stroke-width="1.5" />
-  <circle cx="256" cy="256" r="144" fill="none" stroke="#34d399" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 6" />
-  <g stroke="#6ee7b7" stroke-opacity="0.22" stroke-width="1.2">
-    <line x1="256" y1="256" x2="360" y2="152" />
-    <line x1="256" y1="256" x2="152" y2="152" />
-    <line x1="256" y1="256" x2="360" y2="360" />
-    <line x1="256" y1="256" x2="152" y2="360" />
-  </g>
+  <!-- Directional Chevrons -->
+  <polyline
+    points="244,110 266,124 244,138"
+    fill="none"
+    stroke="#d1fae5"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <polyline
+    points="268,374 246,388 268,402"
+    fill="none"
+    stroke="#6ee7b7"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 
-  <!-- Previous Generation Ghost Cells (t - 1) -->
-  <g fill="#047857" fill-opacity="0.45">
-    <rect x="298" y="194" width="20" height="20" rx="4" />
-    <rect x="194" y="194" width="20" height="20" rx="4" />
-    <rect x="298" y="298" width="20" height="20" rx="4" />
-    <rect x="194" y="298" width="20" height="20" rx="4" />
-  </g>
+  <!-- Internal States Core -->
+  <circle
+    cx="256"
+    cy="256"
+    r="64"
+    fill="#047857"
+    fill-opacity="0.28"
+    stroke="#34d399"
+    stroke-width="4"
+  />
+  <circle cx="256" cy="256" r="22" fill="#d1fae5" />
 
-  <!-- Central Symmetric Replicator Core (0,0 and ±1 axes) -->
-  <g>
-    <rect x="246" y="246" width="20" height="20" rx="4" fill="#d1fae5" />
-    <rect x="246" y="220" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="246" y="272" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="220" y="246" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="272" y="246" width="20" height="20" rx="4" fill="#6ee7b7" />
-  </g>
+  <!-- Coupling Axes (Blanket <-> Internal States) -->
+  <line x1="144" y1="256" x2="192" y2="256" stroke="#6ee7b7" stroke-opacity="0.65" stroke-width="3.2" />
+  <line x1="320" y1="256" x2="368" y2="256" stroke="#10b981" stroke-opacity="0.65" stroke-width="3.2" />
 
-  <!-- 4-Fold Symmetric Conway Gliders Radiating Outward -->
-  <!-- Top-Right Glider: (+2,-4), (+3,-4), (+4,-4), (+4,-3), (+3,-2) -->
-  <g>
-    <rect x="298" y="142" width="20" height="20" rx="4" fill="#10b981" />
-    <rect x="324" y="142" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="350" y="142" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="350" y="168" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="324" y="194" width="20" height="20" rx="4" fill="#047857" />
-  </g>
+  <!-- Sensory Blanket Node (Left) -->
+  <circle cx="124" cy="256" r="20" fill="#101819" stroke="#6ee7b7" stroke-width="5.2" />
+  <circle cx="124" cy="256" r="7" fill="#6ee7b7" />
 
-  <!-- Top-Left Glider: (-2,-4), (-3,-4), (-4,-4), (-4,-3), (-3,-2) -->
-  <g>
-    <rect x="194" y="142" width="20" height="20" rx="4" fill="#10b981" />
-    <rect x="168" y="142" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="142" y="142" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="142" y="168" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="168" y="194" width="20" height="20" rx="4" fill="#047857" />
-  </g>
-
-  <!-- Bottom-Right Glider: (+2,+4), (+3,+4), (+4,+4), (+4,+3), (+3,+2) -->
-  <g>
-    <rect x="298" y="350" width="20" height="20" rx="4" fill="#10b981" />
-    <rect x="324" y="350" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="350" y="350" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="350" y="324" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="324" y="298" width="20" height="20" rx="4" fill="#047857" />
-  </g>
-
-  <!-- Bottom-Left Glider: (-2,+4), (-3,+4), (-4,+4), (-4,+3), (-3,+2) -->
-  <g>
-    <rect x="194" y="350" width="20" height="20" rx="4" fill="#10b981" />
-    <rect x="168" y="350" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="142" y="350" width="20" height="20" rx="4" fill="#6ee7b7" />
-    <rect x="142" y="324" width="20" height="20" rx="4" fill="#34d399" />
-    <rect x="168" y="298" width="20" height="20" rx="4" fill="#047857" />
-  </g>
+  <!-- Active Blanket Node (Right) -->
+  <circle cx="388" cy="256" r="20" fill="#101819" stroke="#10b981" stroke-width="5.2" />
+  <circle cx="388" cy="256" r="7" fill="#10b981" />
 </svg>

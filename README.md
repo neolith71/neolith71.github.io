@@ -10,7 +10,7 @@ Inspired by the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) aesth
 
 ## Features
 
-- **3-Column Responsive Chirpy Layout**: Fixed sidebar (cellular-automaton SVG emblem, navigation, Light/Dark toggle, social links), clean post feed with pinned posts & pagination, and right panel (Recently Updated, Trending Tags, sticky scroll-spy Table of Contents).
+- **3-Column Responsive Chirpy Layout**: Fixed sidebar (Markov Blanket SVG emblem, navigation, Light/Dark toggle, social links), clean post feed with pinned posts & pagination, and right panel (Recently Updated, Trending Tags, sticky scroll-spy Table of Contents).
 - **Rich Technical Authoring (Markdown & MDX)**:
   - **KaTeX** inline and display LaTeX math compiled at build time
   - **Shiki** dual-theme (`github-light` / `github-dark`) code blocks with language headers and one-click Copy button
@@ -74,7 +74,7 @@ npm run dev
 ├── .vscode/                      # Workspace tasks, snippets, settings & extensions
 ├── public/
 │   ├── admin/                    # Sveltia CMS (/admin/)
-│   ├── avatar.svg & favicon.svg  # Cellular automaton emblem & favicon
+│   ├── avatar.svg & favicon.svg  # Markov Blanket SVG emblem & favicon
 │   └── images/                   # Post & project images/GIFs (images/projects/)
 ├── scripts/new-post.mjs          # CLI post scaffolder
 ├── src/
